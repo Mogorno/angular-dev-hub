@@ -1,0 +1,13 @@
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.input-clear-button {
+  position: absolute;
+  right: 0;
+  top: 0;
+}

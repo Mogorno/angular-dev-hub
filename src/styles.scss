@@ -1,1 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
+@use "app/shared/styles/reset.scss";
+@use "app/shared/styles/fonts.scss";
+@use "app/shared/styles/global-classes.scss";
+
+:root {
+  --font-size-xs: 0.75rem; // 12px
+  --font-size-sm: 0.875rem; // 14px
+  --font-size-md: 1rem; // 16px
+  --font-size-lg: 1.125rem; // 18px
+  --font-size-xl: 1.25rem; // 20px
+  --font-size-2xl: 1.5rem; // 24px
+  --font-size-3xl: 1.875rem; // 30px
+  --font-size-4xl: 2.25rem; // 36px
+  --font-size-5xl: 3rem; // 48px
+  --font-size-6xl: 3.75rem; // 60px
+  --font-size-7xl: 4.5rem; // 72px
+  --font-size-8xl: 6rem; // 96px
+  --font-size-9xl: 8rem; // 128px
+
+  --line-height-xs: 16px; // для дуже дрібного тексту
+  --line-height-sm: 20px; // маленький текст
+  --line-height-md: 24px; // стандартний текст
+  --line-height-lg: 28px; // трохи більший
+  --line-height-xl: 32px; // заголовки
+  --line-height-2xl: 36px;
+  --line-height-3xl: 40px;
+  --line-height-4xl: 44px;
+  --line-height-5xl: 48px;
+
+  --border-radius-xs: 1px; // 12px
+  --border-radius-sm: 2px; // 14px
+  --border-radius-md: 4px; // 16px
+  --border-radius-lg: 8px; // 18px
+  --border-radius-full: 100px; // 18px
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: white;
+}
+
+[data-theme="white"] {
+  --bg-color: white;
+  --text-color: black;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}

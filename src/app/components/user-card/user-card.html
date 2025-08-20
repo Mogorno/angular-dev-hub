@@ -1,0 +1,48 @@
+<div>
+  <h1>User Card</h1>
+  <h2>Name: {{ user.name }}</h2>
+  <p>Email: {{ user.email }}</p>
+  <p>Age: {{ user.age }}</p>
+  <p>Role: {{ user.role }}</p>
+  <hr />
+  <img
+    [src]="user.imageUrl ?? 'https://placehold.co/200x200'"
+    [alt]="user.name"
+  />
+  <div>
+    @if (isAdmin) {
+      <p>You are an admin!</p>
+    } @else {
+      <p>You are not an admin!</p>
+    }
+    <select [(ngModel)]="user.role">
+      @for (role of ROLES; track role) {
+        <option [value]="role">{{ role }}</option>
+      }
+    </select>
+  </div>
+  <div>
+    <label class="input-group">
+      <span>User name</span>
+      <input
+        [value]="user.name"
+        (keydown.code.esc)="clearInputByName('name')"
+        (input)="changeUserName($event)"
+        type="text"
+      />
+      <button class="input-clear-button" (click)="clearInputByName('name')">
+        Clear
+      </button>
+    </label>
+    <label class="input-group">
+      <span>User email</span>
+      <input [(ngModel)]="user.email" type="text" />
+      <button class="input-clear-button" (click)="user.email = ''">
+        Clear
+      </button>
+    </label>
+  </div>
+  <div>
+    <button [disabled]="false" (click)="sayHello($event)">Say Hello</button>
+  </div>
+</div>
